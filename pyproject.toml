@@ -1,0 +1,24 @@
+[project]
+name = "training-school-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11, <3.14"
+dependencies = [
+    "bitarray>=3.7.1",
+    "ipykernel==6.30.1",
+    "ipympl>=0.9.7",
+    "ipywidgets>=8.1.7",
+    "jupyterlab>=4.4.9",
+    "matplotlib>=3.9.4",
+    "nodejs>=0.1.1",
+    "numpy>=1.26.4",
+    "pandas>=2.3.2",
+    "snntorch>=0.9.4",
+    "tonic>=1.6.0",
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
+]
+
+[dependency-groups]
+dev = ["pyqt5>=5.15.11; sys_platform == 'linux'"]
