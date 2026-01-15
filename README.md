@@ -6,8 +6,9 @@ This repository includes the hands-on tutorials for the TWINRelect training scho
 
 Training spiking neural network (SNN) model using SNNtorch
 
-1) Spiking Neurons
-2) Training LIF Neurons
+1) LIF Neurons
+2) Spiking Neural Networks
+3) Training LIF Neurons
 
 ## Technical Details
 
