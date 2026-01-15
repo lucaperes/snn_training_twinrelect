@@ -1,5 +1,3 @@
-from typing import Any, Dict, List
-
 import matplotlib.animation as animation
 import matplotlib.pyplot as plt
 import numpy as np
@@ -153,47 +151,53 @@ def plot_neuron_activity(cur, mem, spk, thr_line=False, vline=False, title=False
 
   plt.show()
 
-def plot_small_network_activity(cur, mem, spk, thr_line=False, vline=False, title=False, ylim_max1=1.25, ylim_max2=1.25):
+def plot_small_network_activity(cur1, cur2, mem, spk, thr_line=False, vline=False, title=False, ylim_max1=1.25, ylim_max2=1.25):
   # Generate Plots
-  fig, ax = plt.subplots(5, figsize=(8,10), sharex=True, 
-                        gridspec_kw = {'height_ratios': [1, 1, 1, 1, 1]})
+  fig, ax = plt.subplots(6, figsize=(8,10), sharex=True, 
+                        gridspec_kw = {'height_ratios': [1, 1, 1, 1, 1, 1]})
 
   # Plot input current
-  ax[0].plot(cur, c="tab:orange")
+  ax[0].plot(cur1, c="tab:orange")
   ax[0].set_ylim([0, ylim_max1])
   ax[0].set_xlim([0, 200])
-  ax[0].set_ylabel("Input Current")
+  ax[0].set_ylabel("N1 Input Current")
   if title:
     ax[0].set_title(title)
 
-  # Plot membrane potential
-  ax[1].plot(mem[0])
-  ax[1].set_ylim([0, ylim_max2]) 
-  ax[1].set_ylabel("N1 membrane")
-  if thr_line:
-    ax[1].axhline(y=thr_line, alpha=0.25, linestyle="dashed", c="black", linewidth=2)
-  plt.xlabel("Time step")
+# Plot input current
+  ax[1].plot(cur2, c="tab:orange")
+  ax[1].set_ylim([0, ylim_max1])
+  ax[1].set_xlim([0, 200])
+  ax[1].set_ylabel("N2 Input Current N2")
 
-    # Plot membrane potential
-  ax[2].plot(mem[1])
+  # Plot membrane potential
+  ax[2].plot(mem[0])
   ax[2].set_ylim([0, ylim_max2]) 
-  ax[2].set_ylabel("N2 Membrane")
+  ax[2].set_ylabel("N1 membrane")
   if thr_line:
     ax[2].axhline(y=thr_line, alpha=0.25, linestyle="dashed", c="black", linewidth=2)
   plt.xlabel("Time step")
 
     # Plot membrane potential
-  ax[3].plot(mem[2])
+  ax[3].plot(mem[1])
   ax[3].set_ylim([0, ylim_max2]) 
-  ax[3].set_ylabel("Nout Membrane")
+  ax[3].set_ylabel("N2 Membrane")
   if thr_line:
     ax[3].axhline(y=thr_line, alpha=0.25, linestyle="dashed", c="black", linewidth=2)
   plt.xlabel("Time step")
 
+    # Plot membrane potential
+  ax[4].plot(mem[2])
+  ax[4].set_ylim([0, ylim_max2]) 
+  ax[4].set_ylabel("Nout Membrane")
+  if thr_line:
+    ax[4].axhline(y=thr_line, alpha=0.25, linestyle="dashed", c="black", linewidth=2)
+  plt.xlabel("Time step")
+
   # Plot output spike using spikeplot
-  splt.raster(spk, ax[4], s=400, c="black", marker="|")
+  splt.raster(spk, ax[5], s=400, c="black", marker="|")
   if vline:
-    ax[4].axvline(x=vline, ymin=0, ymax=6.75, alpha = 0.15, linestyle="dashed", c="black", linewidth=2, zorder=0, clip_on=False)
+    ax[5].axvline(x=vline, ymin=0, ymax=6.75, alpha = 0.15, linestyle="dashed", c="black", linewidth=2, zorder=0, clip_on=False)
   plt.ylabel("Output spikes")
   plt.yticks([]) 
 
